@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Orchid\Screens\Examples;
+
+use App\Orchid\Layouts\Examples\ExampleElements;
+use Illuminate\Support\Str;
+use Orchid\Screen\Action;
+use Orchid\Screen\Fields\Code;
+use Orchid\Screen\Fields\Quill;
+use Orchid\Screen\Fields\SimpleMDE;
+use Orchid\Screen\Screen;
+use Orchid\Support\Facades\Layout;
+
+class ExampleTextEditorsScreen extends Screen
+{
+    
+    public function query(): iterable
+    {
+        return [
+            'quill'     => 'Hello! We collected all the fields in one place',
+            'simplemde' => '# Big header',
+            'code'      => Str::limit(file_get_contents(__FILE__), 500),
+        ];
+    }
+
+    
+    public function name(): ?string
+    {
+        return 'Form Text Editors';
+    }
+
+    
+    public function description(): ?string
+    {
+        return 'Examples for creating a wide variety of forms.';
+    }
+
+    
+    public function commandBar(): iterable
+    {
+        return [];
+    }
+
+    
+    public function layout(): iterable
+    {
+        return [
+
+            ExampleElements::class,
+
+            Layout::rows([
+                SimpleMDE::make('simplemde')
+                    ->title('SimpleMDE')
+                    ->popover('SimpleMDE is a simple, embeddable, and beautiful JS markdown editor'),
+
+                Quill::make('quill')
+                    ->title('Quill')
+                    ->popover('Quill is a free, open source WYSIWYG editor built for the modern web.'),
+
+                Code::make('snippet')
+                    ->title('Snippet'),
+
+            ]),
+        ];
+    }
+}

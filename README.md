@@ -29,18 +29,6 @@ In addition, [Laracasts](https://laracasts.com) contains thousands of video tuto
 
 You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
 ## Contributing
 
 Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
@@ -74,3 +62,37 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
    ```
 
 Application URL: `http://localhost:8000`
+
+### После запуска
+
+1. Выполнить миграции:
+   ```bash
+   docker compose exec app php artisan migrate
+   ```
+2. Создать администратора для входа в Orchid:
+   ```bash
+   docker compose exec app php artisan orchid:admin
+   ```
+   Либо зарегистрировать пользователя через API и поставить ему `is_admin=1` в БД.
+
+## API
+
+База URL: `http://localhost:8000/api`
+
+- `POST /auth/register` — регистрация, возвращает `access_token`
+- `POST /auth/login` — авторизация, возвращает `accessToken`
+- `POST /posts` — создать публикацию (`Authorization: Bearer <token>`)
+- `GET /posts` — список публикаций с параметрами:
+  - `sort_by=created_at|title`
+  - `sort_direction=asc|desc`
+  - `limit`, `offset`
+  - `date_from`, `date_to`
+- `GET /posts/my` — публикации текущего пользователя (Bearer token)
+
+## Админка (Orchid)
+
+- URL входа: `http://localhost:8000/admin/login`
+- Доступ только пользователям с `is_admin = 1`
+- Реализованы CRUD-экраны:
+  - Пользователи
+  - Публикации
